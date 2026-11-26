@@ -1,71 +1,79 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Adicionar Novo Contato') }}
+        <h2 class="font-bold text-2xl text-gray-800 leading-tight">
+            {{ __('🆕 Novo Contato') }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-8 border-t-4 border-indigo-500">
+    <div class="py-12 bg-gray-50 min-h-screen">
+        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-2xl rounded-3xl p-8 border border-gray-100">
 
-                <!-- Formulário -->
-                <form action="{{ route('contacts.store') }}" method="POST">
+                <form action="{{ route('contacts.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
-                    <div class="grid grid-cols-1 gap-6">
+                    <div class="space-y-6">
                         <!-- Nome -->
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Nome Completo</label>
                             <input type="text" name="name" value="{{ old('name') }}"
-                                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 transition duration-200"
-                                   placeholder="Ex: João Silva" required>
-                            @error('name') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                                   class="w-full rounded-xl border-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-3 transition-all"
+                                   placeholder="Nome do contato..." required>
+                            @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Foto do Contato (Opcional)</label>
+                            <input type="file" name="photo" accept="image/*"
+                                class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition-all">
+                        </div>
+
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- E-mail -->
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">E-mail</label>
-                                <input type="email" name="email" value="{{ old('email') }}"
-                                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
-                                       placeholder="joao@email.com">
-                            </div>
-
                             <!-- Telefone -->
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">Telefone</label>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Telefone</label>
                                 <input type="text" name="phone" value="{{ old('phone') }}"
-                                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                                       class="w-full rounded-xl border-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-3"
                                        placeholder="(00) 00000-0000" required>
+                                @error('phone') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+
+                            <!-- Tipo -->
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Categoria</label>
+                                <select name="type" class="w-full rounded-xl border-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-3">
+                                    <option value="Pessoal">Pessoal 🏠</option>
+                                    <option value="Trabalho">Trabalho 💼</option>
+                                    <option value="Outros">Outros 📍</option>
+                                </select>
                             </div>
                         </div>
 
-                        <!-- Tipo de Contato -->
+                        <!-- E-mail -->
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Categoria</label>
-                            <select name="type" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-                                <option value="Pessoal">Pessoal 🏠</option>
-                                <option value="Trabalho">Trabalho 💼</option>
-                                <option value="Outros">Outros 📍</option>
-                            </select>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">E-mail (Opcional)</label>
+                            <input type="email" name="email" value="{{ old('email') }}"
+                                   class="w-full rounded-xl border-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 py-3"
+                                   placeholder="contato@email.com">
                         </div>
 
-                        <!-- Observações -->
+                        <!-- Notas -->
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Observações (Opcional)</label>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Notas Rápidas</label>
                             <textarea name="notes" rows="3"
-                                      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">{{ old('notes') }}</textarea>
+                                      class="w-full rounded-xl border-gray-200 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                      placeholder="Alguma observação importante?">{{ old('notes') }}</textarea>
                         </div>
                     </div>
 
-                    <!-- Botões Animados -->
-                    <div class="mt-8 flex items-center justify-end space-x-4">
-                        <a href="{{ route('contacts.index') }}" class="text-gray-600 hover:text-gray-900 transition-colors">
-                            Cancelar
+                    <!-- Botões -->
+                    <div class="mt-10 flex items-center justify-between">
+                        <a href="{{ route('contacts.index') }}" class="text-gray-400 hover:text-gray-600 font-bold transition-colors">
+                            ⬅️ Voltar
                         </a>
                         <button type="submit"
-                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 active:scale-95">
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-2xl shadow-lg transform transition-all duration-300 hover:scale-105 active:scale-95">
                             Salvar Contato
                         </button>
                     </div>

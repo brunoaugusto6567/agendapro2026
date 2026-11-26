@@ -1,67 +1,111 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Minha Agenda') }}
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <h2 class="font-bold text-2xl text-gray-800 leading-tight">
+                {{ __('📂 Minha Agenda') }}
             </h2>
             <a href="{{ route('contacts.create') }}"
-               class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-110 active:scale-95 shadow-lg">
-                + Novo Contato
+               class="inline-flex items-center px-6 py-3 bg-indigo-600 border border-transparent rounded-full font-bold text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:border-indigo-900 focus:ring ring-indigo-300 disabled:opacity-25 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                <span class="mr-2">+</span> Adicionar Contato
             </a>
         </div>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-12 bg-gray-50 min-h-screen">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             @if(session('success'))
-                <div class="mb-6 p-4 bg-green-100 border-l-4 border-green-500 text-green-700 shadow-sm animate-bounce">
-                    {{ session('success') }}
+                <div class="mb-6 p-4 bg-green-500 text-white rounded-lg shadow-md animate-fade-in-down flex items-center">
+                    <span class="mr-2">✅</span> {{ session('success') }}
                 </div>
             @endif
 
-            <!-- Grid de Contatos - Responsivo -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Barra de Busca Moderna -->
+            <div class="mb-8">
+                <form action="{{ route('contacts.index') }}" method="GET" class="relative group">
+                    <div class="flex items-center gap-3">
+                        <div class="relative flex-1">
+                            <input type="text" name="search" value="{{ $search ?? '' }}"
+                                placeholder="Buscar por nome ou e-mail..."
+                                class="w-full pl-12 pr-4 py-4 rounded-2xl border-none shadow-sm focus:ring-2 focus:ring-indigo-500 transition-all duration-300 bg-white"
+                            >
+                            <!-- Ícone de Lupa -->
+                            <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-500 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="bg-indigo-600 text-white px-6 py-4 rounded-2xl font-bold hover:bg-indigo-700 transition-all transform active:scale-95 shadow-md">
+                            Buscar
+                        </button>
+
+                        <!-- Botão de Limpar (só aparece se houver busca) -->
+                        @if($search)
+                            <a href="{{ route('contacts.index') }}" class="bg-gray-200 text-gray-700 px-5 py-4 rounded-2xl font-bold hover:bg-gray-300 transition-all shadow-sm">
+                                Limpar
+                            </a>
+                        @endif
+                    </div>
+                </form>
+            </div>
+
+
+            <!-- Grid de Contatos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @forelse($contacts as $contact)
-                    <div class="bg-white overflow-hidden shadow-md rounded-xl border border-gray-100 hover:shadow-2xl transition-shadow duration-300 group">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-500 group">
                         <div class="p-6">
-                            <div class="flex items-center mb-4">
-                                <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center font-bold text-xl uppercase group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
-                                    {{ substr($contact->name, 0, 1) }}
-                                </div>
+                            <div class="flex items-center mb-6">
+                                @if(isset($contact->photo) && $contact->photo)
+                                    <img src="{{ asset('storage/' . $contact->photo) }}" alt="{{ $contact->name }}" class="w-14 h-14 rounded-2xl object-cover shadow-lg transform group-hover:rotate-12 transition-transform">
+                                @else
+                                    <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg transform group-hover:rotate-12 transition-transform">
+                                        {{ substr($contact->name, 0, 1) }}
+                                    </div>
+                                @endif
                                 <div class="ml-4">
-                                    <h3 class="text-lg font-bold text-gray-800">{{ $contact->name }}</h3>
-                                    <span class="text-xs font-semibold px-2 py-1 bg-gray-100 text-gray-600 rounded-md uppercase tracking-wider">
-                                        {{ $contact->type }}
-                                    </span>
+                                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">{{ $contact->name }}</h3>
+                                    <p class="text-sm text-gray-400 font-medium">{{ $contact->type }}</p>
                                 </div>
                             </div>
 
-                            <div class="space-y-2">
-                                <p class="text-gray-600 flex items-center">
-                                    <span class="mr-2">📞</span> {{ $contact->phone }}
-                                </p>
+                            <div class="space-y-3 text-gray-600">
+                                <div class="flex items-center p-2 rounded-lg group-hover:bg-indigo-50 transition-colors">
+                                    <span class="text-xl mr-3">📞</span>
+                                    <span class="font-medium">{{ $contact->phone }}</span>
+                                </div>
                                 @if($contact->email)
-                                <p class="text-gray-600 flex items-center">
-                                    <span class="mr-2">✉️</span> {{ $contact->email }}
-                                </p>
+                                <div class="flex items-center p-2 rounded-lg group-hover:bg-indigo-50 transition-colors">
+                                    <span class="text-xl mr-3">✉️</span>
+                                    <span class="font-medium text-sm">{{ $contact->email }}</span>
+                                </div>
                                 @endif
                             </div>
 
-                            <div class="mt-6 flex justify-end space-x-3 border-t pt-4">
-                                <button class="text-blue-500 hover:text-blue-700 transition-transform hover:scale-125">
-                                    ✏️
-                                </button>
-                                <button class="text-red-500 hover:text-red-700 transition-transform hover:scale-125">
-                                    🗑️
-                                </button>
+                            <div class="mt-8 flex justify-between items-center border-t pt-4">
+                                <a href="{{ route('contacts.edit', $contact) }}" class="text-indigo-600 hover:text-indigo-900 font-bold text-sm transition-all hover:underline">
+                                    Editar Contato
+                                </a>
+                                <form action="{{ route('contacts.destroy', $contact) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir?')">
+                                    @csrf @method('DELETE')
+                                    <button class="w-10 h-10 flex items-center justify-center rounded-full text-red-500 hover:bg-red-100 transition-all transform hover:rotate-12">
+                                        🗑️
+                                    </button>
+                                </form>
                             </div>
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-full text-center py-10 bg-white rounded-xl shadow">
-                        <p class="text-gray-500 text-lg">Nenhum contato encontrado. Que tal adicionar o primeiro?</p>
-                    </div>
+                <div class="col-span-full bg-white rounded-3xl p-12 text-center shadow-sm">
+                    <div class="text-6xl mb-4">🔍</div>
+                    <h3 class="text-xl font-bold text-gray-700">Nenhum contato encontrado</h3>
+                    <p class="text-gray-500 mt-2">Não encontramos resultados para "{{ $search }}".</p>
+                    <a href="{{ route('contacts.index') }}" class="mt-4 inline-block text-indigo-600 font-bold hover:underline">
+                        Ver todos os contatos
+                    </a>
+                </div>
                 @endforelse
             </div>
         </div>
