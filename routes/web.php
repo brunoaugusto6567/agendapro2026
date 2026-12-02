@@ -4,6 +4,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
+App::setLocale('pt_BR');
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,9 +15,18 @@ Route::get('/', function () {
 Route::middleware(['auth', 'verified', 'active'])->group(function () {
 
     // Dashboard Geral
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified', 'active'])
+    ->name('dashboard');
+
+
+        Route::middleware(['auth', 'active'])->group(function () {
+            // Rota para o PDF (Deve vir antes do resource para não confundir com o ID)
+            Route::get('/contacts/export/pdf', [ContactController::class, 'exportPdf'])->name('contacts.pdf');
+
+            Route::resource('contacts', ContactController::class);
+        });
+
 
     // Perfil (Qualquer usuário logado pode editar o seu próprio)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

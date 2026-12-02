@@ -9,12 +9,6 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
 
-                @if(session('success'))
-                    <div class="mb-4 text-green-600 bg-green-100 p-3 rounded border border-green-200">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b-2 border-gray-100">
