@@ -1,58 +1,134 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Agenda PRO
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema web de gerenciamento de contatos desenvolvido como projeto acadêmico, utilizando o framework Laravel. A aplicação permite organizar informações de contatos de maneira prática, com recursos de cadastro, edição, consulta e exclusão.
 
-## About Laravel
+O projeto foi desenvolvido e executado em ambiente Linux, utilizando um servidor local (localhost) para o desenvolvimento e os testes da aplicação.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Identificação do Projeto
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Projeto:** Agenda PRO
+- **Aluno:** Bruno Augusto de Oliveira Perdomo
+- **Número:** 06
+- **Ambiente de desenvolvimento:** Linux
+- **Execução:** Servidor local (localhost)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Funcionalidades
 
-## Learning Laravel
+- Cadastro de contatos.
+- Visualização da lista de contatos.
+- Edição de informações cadastradas.
+- Exclusão de contatos.
+- Organização de contatos por categorias.
+- Adição de fotos e observações aos contatos.
+- Sistema de autenticação de usuários.
+- Edição das informações do perfil.
+- Alteração de senha.
+- Área administrativa com gerenciamento de usuários.
+- Controle de acesso por permissões.
+- Interface responsiva.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tecnologias Utilizadas
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **PHP:** Linguagem de programação utilizada no desenvolvimento do sistema.
+- **Laravel:** Framework utilizado na estruturação da aplicação.
+- **MySQL:** Sistema de gerenciamento de banco de dados.
+- **HTML5:** Estruturação das páginas.
+- **CSS3:** Estilização da interface.
+- **JavaScript:** Recursos de interação da aplicação.
+- **Tailwind CSS:** Framework CSS utilizado na interface.
+- **Blade:** Sistema de templates do Laravel.
+- **Git e GitHub:** Controle de versão e armazenamento do código-fonte.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Ambiente de Desenvolvimento
 
-## Agentic Development
+O projeto foi desenvolvido em um ambiente Linux, utilizando ferramentas locais para configurar e executar a aplicação.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+A aplicação é executada por meio do servidor de desenvolvimento do Laravel, acessível pelo endereço:
+
+`http://127.0.0.1:8000`
+
+O acesso é restrito ao ambiente local configurado para o desenvolvimento. O sistema não está hospedado em um servidor público.
+
+## Instalação e Execução
+
+Para executar o projeto em outro ambiente Linux, siga as etapas abaixo.
+
+### 1. Clonar o repositório
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/brunoaugusto6567/agendapro2026.git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Acessar a pasta do projeto
 
-## Contributing
+```bash
+cd agendapro2026
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Instalar as dependências do PHP
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Instalar as dependências do JavaScript
 
-## Security Vulnerabilities
+```bash
+npm install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Configurar o ambiente
 
-## License
+```bash
+cp .env.example .env
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Configure no arquivo `.env` as informações de conexão com o banco de dados utilizado.
+
+### 6. Gerar a chave da aplicação
+
+```bash
+php artisan key:generate
+```
+
+### 7. Executar as migrações
+
+```bash
+php artisan migrate
+```
+
+### 8. Criar o link de armazenamento
+
+```bash
+php artisan storage:link
+```
+
+### 9. Iniciar o servidor local
+
+```bash
+php artisan serve
+```
+
+### 10. Iniciar o ambiente de desenvolvimento dos recursos visuais
+
+Em outro terminal, execute:
+
+```bash
+npm run dev
+```
+
+Após iniciar o servidor, acesse:
+
+`http://127.0.0.1:8000`
+
+## Repositório
+
+O código-fonte do projeto está disponível publicamente no GitHub:
+
+**GitHub:** https://github.com/brunoaugusto6567/agendapro2026
+
+## Considerações Finais
+
+O Agenda PRO foi desenvolvido com o objetivo de aplicar conhecimentos de desenvolvimento web, organização de banco de dados, programação com PHP e utilização do framework Laravel.
+
+O projeto também permitiu praticar conceitos de autenticação, controle de permissões, operações de cadastro, edição e exclusão de dados, além da configuração de um ambiente de desenvolvimento Linux.
