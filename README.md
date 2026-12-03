@@ -25,7 +25,27 @@ A aplicação permite organizar informações de contatos de maneira prática, o
 - Alteração de senha.
 - Área administrativa com gerenciamento de usuários.
 - Controle de acesso por permissões.
+- Ativação de contas pelo administrador.
 - Interface responsiva.
+
+## Controle de Acesso e Ativação de Contas
+
+O Agenda PRO possui um sistema de controle de acesso que permite aos usuários realizarem seu próprio cadastro na plataforma.
+
+Entretanto, após o cadastro, a conta permanece aguardando a aprovação do administrador. Enquanto não for ativada, o usuário não consegue acessar as funcionalidades do sistema.
+
+O administrador possui acesso à área administrativa, onde pode visualizar os usuários cadastrados e ativar suas contas.
+
+Somente após essa ativação o usuário terá permissão para acessar o sistema normalmente.
+
+### Credenciais do Administrador
+
+Para acessar a área administrativa e testar as funcionalidades do sistema, utilize as seguintes credenciais do ambiente de demonstração:
+
+- **E-mail:** admin@admin.com
+- **Senha:** admin123
+
+**Observação:** essas credenciais são disponibilizadas para fins acadêmicos e demonstração do projeto. A senha deve ser alterada caso o sistema seja utilizado em um ambiente real.
 
 ## Tecnologias Utilizadas
 
@@ -62,13 +82,9 @@ npm -v
 mysql --version
 ```
 
-O projeto também utiliza dependências específicas do Laravel. Elas serão instaladas durante o processo de configuração.
-
 ## Instalação e Execução
 
 ### 1. Clonar o repositório
-
-Abra o terminal e execute:
 
 ```bash
 git clone https://github.com/brunoaugusto6567/agendapro2026.git
@@ -82,8 +98,6 @@ cd agendapro2026
 
 ### 3. Instalar as dependências do PHP
 
-Execute:
-
 ```bash
 composer install
 ```
@@ -91,8 +105,6 @@ composer install
 Esse comando instala as dependências definidas no arquivo `composer.json`.
 
 ### 4. Instalar as dependências do JavaScript
-
-Execute:
 
 ```bash
 npm install
@@ -102,7 +114,7 @@ Esse comando instala as dependências necessárias para os recursos visuais da a
 
 ### 5. Configurar o ambiente
 
-Crie o arquivo de configuração local a partir do arquivo de exemplo:
+Crie o arquivo de configuração local:
 
 ```bash
 cp .env.example .env
@@ -141,24 +153,19 @@ sudo mysql
 Crie o banco de dados:
 
 ```sql
-CREATE DATABASE agendapro
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE agendapro CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 Crie um usuário para a aplicação:
 
 ```sql
-CREATE USER 'agendapro_user'@'localhost'
-IDENTIFIED BY 'SUA_SENHA';
+CREATE USER 'agendapro_user'@'localhost' IDENTIFIED BY 'SUA_SENHA';
 ```
 
 Conceda as permissões necessárias:
 
 ```sql
-GRANT ALL PRIVILEGES ON agendapro.*
-TO 'agendapro_user'@'localhost';
-
+GRANT ALL PRIVILEGES ON agendapro.* TO 'agendapro_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
@@ -168,20 +175,25 @@ Saia do MySQL:
 EXIT;
 ```
 
-No arquivo `.env`, configure as credenciais correspondentes:
+No arquivo `.env`, configure as credenciais correspondentes.
 
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=agendapro
-DB_USERNAME=agendapro_user
-DB_PASSWORD=SUA_SENHA
+### 7. Importar o banco de dados
+
+O projeto disponibiliza um arquivo SQL dentro da pasta `database`, contendo a estrutura e os dados exportados do banco de dados MySQL.
+
+Para importar o banco, execute:
+
+```bash
+mysql -u agendapro_user -p agendapro < database/agendapro.sql
 ```
 
-### 7. Gerar a chave da aplicação
+Digite a senha do usuário MySQL quando solicitado.
 
-Execute:
+Esse procedimento importa as tabelas e os dados disponibilizados no arquivo SQL.
+
+**Importante:** como o arquivo SQL já contém a estrutura do banco, não execute as migrações novamente sem verificar primeiro o estado delas.
+
+### 8. Gerar a chave da aplicação
 
 ```bash
 php artisan key:generate
@@ -189,27 +201,17 @@ php artisan key:generate
 
 Esse comando gera a chave de criptografia utilizada pelo Laravel.
 
-### 8. Executar as migrações
+### 9. Executar as migrações
 
-Execute:
-
-```bash
-php artisan migrate
-```
-
-Esse comando cria as tabelas necessárias no banco de dados.
-
-Caso o projeto possua dados iniciais definidos em seeders, eles poderão ser inseridos utilizando:
+Caso existam migrações pendentes, verifique seu estado:
 
 ```bash
-php artisan db:seed
+php artisan migrate:status
 ```
 
-Execute esse comando somente se os seeders estiverem configurados e forem necessários para a aplicação.
+Execute as migrações necessárias somente se elas ainda não estiverem aplicadas ao banco importado.
 
-### 9. Criar o link de armazenamento
-
-Execute:
+### 10. Criar o link de armazenamento
 
 ```bash
 php artisan storage:link
@@ -217,19 +219,15 @@ php artisan storage:link
 
 Esse comando cria o link simbólico necessário para disponibilizar os arquivos armazenados pela aplicação.
 
-### 10. Compilar os recursos visuais
-
-Para gerar os arquivos CSS e JavaScript utilizados pela aplicação, execute:
+### 11. Compilar os recursos visuais
 
 ```bash
 npm run build
 ```
 
-Esse comando compila os recursos para utilização no ambiente local.
+Esse comando compila os recursos CSS e JavaScript para utilização no ambiente local.
 
-### 11. Iniciar o servidor Laravel
-
-Execute:
+### 12. Iniciar o servidor Laravel
 
 ```bash
 php artisan serve
